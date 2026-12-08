@@ -1,7 +1,14 @@
 {
   "name": "PostgreSQL v16",
   "description": {
-    "en": "PostgreSQL v16 is a free and open-source relational database management system"
+    "en": "PostgreSQL v16 is a free and open-source relational database management system",
+    "fr": "PostgreSQL v16 est un système de gestion de base de données relationnelle libre et open source",
+    "it": "PostgreSQL v16 è un sistema di gestione di database relazionali libero e open source",
+    "de": "PostgreSQL v16 ist ein freies und quelloffenes relationales Datenbankmanagementsystem",
+    "es": "PostgreSQL v16 es un sistema de gestión de bases de datos relacionales libre y de código abierto",
+    "pt": "PostgreSQL v16 é um sistema de gestão de bases de dados relacionais livre e de código aberto",
+    "pt_BR": "PostgreSQL v16 é um sistema de gerenciamento de banco de dados relacional livre e de código aberto",
+    "eu": "PostgreSQL v16 datu-base erlazionalak kudeatzeko sistema librea eta kode irekikoa da"
   },
   "categories": ["database"],
   "authors": [
