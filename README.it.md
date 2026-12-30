@@ -28,8 +28,9 @@ Supponiamo che l'istanza postgresql si chiami `v16postgresql1`.
 
 Eseguire `configure-module` con i seguenti parametri:
 - `host`: un nome di dominio completo per l'applicazione pgadmin
-- `http2https`: attiva o disattiva il reindirizzamento da HTTP a HTTPS (true/false)
 - `lets_encrypt`: attiva o disattiva il certificato Let's Encrypt (true/false). È sempre disattivato dopo una clonazione, uno spostamento o un ripristino, perché il DNS può puntare ancora all'altro nodo.
+
+HTTP viene sempre reindirizzato a HTTPS.
 
 
 Esempio:
@@ -38,7 +39,6 @@ Esempio:
 api-cli run configure-module --agent module/v16postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -148,8 +148,8 @@ Poi, da questa directory:
 
     run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/v16postgresql:latest
 
-Aggiungere `RUN_UI_TESTS=true` per eseguire anche i casi con il tag `ui`, che catturano le
-pagine del modulo in cluster-admin, in `tests/outputs/browser/screenshot/`.
+Aggiungere `RUN_UI_TESTS=true` per eseguire anche i casi con il tag `ui`, che acquisiscono schermate delle
+pagine del modulo in cluster-admin e le salvano in `tests/outputs/browser/screenshot/`.
 
 I test sono realizzati con [Robot Framework](https://robotframework.org/)
 

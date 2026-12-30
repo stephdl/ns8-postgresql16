@@ -4,7 +4,7 @@
 
 PostgreSQL v16 ist ein leistungsfähiges, quelloffenes objektrelationales Datenbanksystem. In mehr als 35 Jahren aktiver Entwicklung hat es sich einen ausgezeichneten Ruf für Zuverlässigkeit, robuste Funktionen und Leistung erworben.
 
-pgAdmin ist die beliebteste und funktionsreichste Open-Source-Plattform für Verwaltung und Entwicklung mit PostgreSQL, der fortschrittlichsten Open-Source-Datenbank der Welt.
+pgAdmin ist die beliebteste und funktionsreichste Open-Source-Plattform für die Verwaltung von und die Entwicklung mit PostgreSQL, der fortschrittlichsten Open-Source-Datenbank der Welt.
 
 # Dokumentation von pgadmin
 - https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html
@@ -28,8 +28,9 @@ Angenommen, die postgresql-Instanz heißt `v16postgresql1`.
 
 Rufen Sie `configure-module` mit den folgenden Parametern auf:
 - `host`: ein vollständiger Domänenname für die Anwendung pgadmin
-- `http2https`: schaltet die Umleitung von HTTP auf HTTPS ein oder aus (true/false)
 - `lets_encrypt`: schaltet das Let's-Encrypt-Zertifikat ein oder aus (true/false). Nach dem Klonen, Verschieben oder Wiederherstellen ist es immer ausgeschaltet, weil das DNS noch auf den anderen Knoten zeigen kann.
+
+HTTP wird immer auf HTTPS umgeleitet.
 
 
 Beispiel:
@@ -38,7 +39,6 @@ Beispiel:
 api-cli run configure-module --agent module/v16postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -104,8 +104,8 @@ So deinstallieren Sie die Instanz:
 
 Einige Befehle sind für die Fehlersuche nützlich
 
-- Das Modul läuft unter einem Agenten, der viele Umgebungsvariablen setzt (in /home/v16postgresql1/.config/state). Es kann hilfreich sein, sie zu prüfen,
-und zwar im root-Terminal
+- Das Modul läuft unter einem Agenten, der viele Umgebungsvariablen setzt (in /home/v16postgresql1/.config/state). Es kann hilfreich sein, sie
+im root-Terminal zu prüfen
 
     `runagent -m v16postgresql1 env`
 
@@ -148,8 +148,8 @@ Danach in diesem Verzeichnis:
 
     run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/v16postgresql:latest
 
-Mit `RUN_UI_TESTS=true` laufen auch die Tests mit dem Tag `ui`. Sie nehmen die Seiten des Moduls
-in cluster-admin auf und legen sie in `tests/outputs/browser/screenshot/` ab.
+Mit `RUN_UI_TESTS=true` laufen auch die Tests mit dem Tag `ui`. Sie erstellen Screenshots der Modulseiten
+in cluster-admin und legen sie in `tests/outputs/browser/screenshot/` ab.
 
 Die Tests sind mit [Robot Framework](https://robotframework.org/) geschrieben
 

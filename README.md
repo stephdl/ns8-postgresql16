@@ -28,8 +28,9 @@ Let's assume that the postgresql instance is named `v16postgresql1`.
 
 Launch `configure-module`, by setting the following parameters:
 - `host`: a fully qualified domain name for the pgadmin application
-- `http2https`: enable or disable HTTP to HTTPS redirection (true/false)
 - `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false). It is always off in a clone, a move or a restore, because the DNS may still point to the other node.
+
+HTTP is always redirected to HTTPS.
 
 
 Example:
@@ -38,7 +39,6 @@ Example:
 api-cli run configure-module --agent module/v16postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
