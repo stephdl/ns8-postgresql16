@@ -15,17 +15,16 @@ Check if postgresql is installed correctly
     Set Suite Variable    ${module_id}    ${output.module_id}
 
 Check if postgresql can be configured
-    ${rc} =    Execute Command    api-cli run module/${module_id}/configure-module --data '{"host":"postgresql.domain.org","http2https": true,"lets_encrypt": false}'
+    # http2https is ignored, but old callers still send it
+    ${rc} =    Execute Command    api-cli run module/${module_id}/configure-module --data '{"host":"postgresql.domain.org","http2https": false,"lets_encrypt": false}'
     ...    return_rc=True  return_stdout=False
     Should Be Equal As Integers    ${rc}  0
 
 Check postgresql path is configured
     ${ocfg} =   Run task    module/${module_id}/get-configuration    {}
     Set Suite Variable     ${HOST}    ${ocfg['host']}
-    Set Suite Variable     ${HTTP2HTTPS}    ${ocfg['http2https']}
     Set Suite Variable     ${LE_ENCRYPT}    ${ocfg['lets_encrypt']}
     Should Not Be Empty    ${HOST}
-    Should Be True    ${HTTP2HTTPS}
     # Deliberately false: nothing resolves postgresql.domain.org, so the ACME
     # challenge could only fail, and asking Let's Encrypt for a domain this
     # repository does not own is not something CI should do on every push.
@@ -33,6 +32,13 @@ Check postgresql path is configured
 
 Check if posgresql works as expected
     Wait Until Keyword Succeeds    20 times    3 seconds    Ping postgresql
+
+Check if HTTP is redirected to HTTPS
+    ${output}  ${rc} =    Execute Command
+    ...    curl -s -o /dev/null -w '\%{redirect_url}' -H 'Host: postgresql.domain.org' http://127.0.0.1/login
+    ...    return_rc=True
+    Should Be Equal As Integers    ${rc}  0
+    Should Start With    ${output}    https://postgresql.domain.org/
 
 Check if the database answers
     # pgAdmin serving its login page says nothing about the engine behind it.
@@ -79,7 +85,7 @@ Check if the services are running
 Check if a configuration without the host is refused
     # The agent exits 10 on a JSON Schema input validation failure
     ${errors}  ${rc} =    Execute Command
-    ...    api-cli run module/${module_id}/configure-module --data '{"http2https":true,"lets_encrypt":false}'
+    ...    api-cli run module/${module_id}/configure-module --data '{"lets_encrypt":false}'
     ...    return_rc=True
     Should Be Equal As Integers    ${rc}  10
     # A missing required field is reported on the whole object, and the field

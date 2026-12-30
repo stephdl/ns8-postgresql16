@@ -1,4 +1,6 @@
-# ns8-v16postgresql16
+# ns8-postgresql16
+
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 PostgreSQL v16 is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
 
@@ -13,21 +15,22 @@ https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html
 
 Instantiate the module with:
 
-    add-module ghcr.io/nethserver/postgresql:latest 1
+    add-module ghcr.io/stephdl/v16postgresql:latest 1
 
 The output of the command will return the instance name.
 Output example:
 
-    {"module_id": "v16postgresql1", "image_name": "postgresql", "image_url": "ghcr.io/nethserver/postgresql:latest"}
+    {"module_id": "v16postgresql1", "image_name": "v16postgresql", "image_url": "ghcr.io/stephdl/v16postgresql:latest"}
 
 ## Configure
 
-Let's assume that the mattermost instance is named `v16postgresql1`.
+Let's assume that the postgresql instance is named `v16postgresql1`.
 
 Launch `configure-module`, by setting the following parameters:
 - `host`: a fully qualified domain name for the pgadmin application
-- `http2https`: enable or disable HTTP to HTTPS redirection (true/false)
-- `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false)
+- `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false). It is always off in a clone, a move or a restore, because the DNS may still point to the other node.
+
+HTTP is always redirected to HTTPS.
 
 
 Example:
@@ -36,7 +39,6 @@ Example:
 api-cli run configure-module --agent module/v16postgresql1 --data - <<EOF
 {
   "host": "postgresql.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -144,18 +146,15 @@ The runner lives in `ns8-github-actions`, shared by every module. Install it onc
 
 Then, from this directory:
 
-    run-ns8-tests <NODE_ADDR> ghcr.io/nethserver/postgresql:latest
+    run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/v16postgresql:latest
 
 Add `RUN_UI_TESTS=true` to also run the cases tagged `ui`, which capture the
 module pages of cluster-admin in `tests/outputs/browser/screenshot/`.
 
 The tests are made using [Robot Framework](https://robotframework.org/)
 
-## UI translation
+## Translations
 
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
-
-To setup the translation process:
-
-- add [GitHub Weblate app](https://docs.weblate.org/en/latest/admin/continuous.html#github-setup) to your repository
-- add your repository to [hosted.weblate.org]((https://hosted.weblate.org) or ask a NethServer developer to add it to ns8 Weblate project
+The UI is translated into English, French, Italian, German, Spanish, Portuguese, Basque and
+Arabic, in `ui/public/i18n/<lang>/translation.json`. This README is translated into French,
+Spanish, Italian and German, in `README.<lang>.md`.
