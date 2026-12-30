@@ -1,5 +1,6 @@
 {
   "name": "PostgreSQL v16",
+  "upstream_name": "PostgreSQL and pgAdmin versions set automatically",
   "description": {
     "en": "PostgreSQL v16 is a free and open-source relational database management system",
     "fr": "PostgreSQL v16 est un système de gestion de base de données relationnelle libre et open source",
